@@ -1,0 +1,124 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# Variables de entorno (nunca versionar secretos)
+.env
+.env.*
+!.env.example
+
+# Dependencias (otros lenguajes, por si acaso)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.python-version
+
+# Salidas de compilación generales
+dist/
+out/
+*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# Temporales e IA Artifacts
+*.tmp
+*.bak
+walkthrough.md
+
+# Ficheros de evaluación interna (no versionar)
+docs/EvaluacionChatGPT.md
+docs/EvaluacionCopilot.md
+docs/EvaluaciondeClaude.md
+
+# =============================================================================
+# Android / Gradle (MegaShield)
+# =============================================================================
+
+# Gradle build outputs
+build/
+app/build/
+.gradle/
+**/build/
+
+# Gradle wrapper (sí se versionan gradlew, gradlew.bat, gradle/wrapper/*)
+# pero no el cache local
+
+# Android Studio / IntelliJ
+*.iml
+.idea/modules.xml
+.idea/workspace.xml
+.idea/gradle.xml
+.idea/libraries/
+.idea/caches/
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/navEditor.xml
+local.properties
+
+# Android SDK
+local.properties
+
+# Keystore (NUNCA en el repo — ADR-0013, SECURITY.md)
+*.jks
+*.keystore
+keystore/
+keystore.properties
+release.keystore
+debug.keystore
+
+# Google Services (prohibido en MegaShield — ADR-0003)
+google-services.json
+google-services-debug.json
+
+# APKs / AABs (artefactos, no código)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ProGuard outputs
+*.mapping
+
+# Crash logs
+hs_err_pid*
+replay_pid*
+
+# Captures (instrumented tests)
+captures/
+
+# Native build
+.cxx/
+
+# Entorno privado de desarrollo y metodología. Nunca se publica.
+/dbv-specs-ops/
+/task.md
+/memory.md
+/implementation_plan.md
+/project.config.md
+/context/
+/docs/WALKTHROUGH.md
+/docs/thenewsdlcwithvibecoding.pdf
+
+# Compatibilidad con instalaciones antiguas del framework en la raíz.
+/docs/MASTER_PROMPT.md
+/docs/ADOPTION_PROMPT.md
+/docs/UPGRADE_PROMPT.md
+/docs/AGENTIC_ENGINEERING.md
+/CLAUDE.md
+/GEMINI.md
+/ANTIGRAVITY.md
+/.windsurfrules
+/README.template.md
+/.github/copilot-instructions.md

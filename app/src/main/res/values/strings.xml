@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MegaShield — Local-first Android privacy, DNS blocker, firewall and anti-tracking app
+-->
+<resources>
+    <string name="app_name">MegaShield</string>
+    <string name="home_title">MegaShield</string>
+    <string name="home_vpn_state_inactive">VPN inactive</string>
+    <string name="home_vpn_state_starting">VPN starting…</string>
+    <string name="home_vpn_state_active">VPN active</string>
+    <string name="home_vpn_state_stopping">VPN stopping…</string>
+    <string name="home_vpn_state_error">VPN error</string>
+    <string name="home_subtitle">DNS-first privacy firewall</string>
+    <string name="home_note">No telemetry. Local-first.</string>
+    <string name="home_start_vpn">Start VPN</string>
+    <string name="home_stop_vpn">Stop VPN</string>
+
+    <!-- B8 -->
+    <string name="home_dns_first_warning">v0.1 handles DNS filtering only. General traffic forwarding is not implemented yet.</string>
+    <string name="home_privacy_message">No telemetry. No Firebase. No ads. DNS events stay local.</string>
+    <string name="home_upstream_label">Upstream DNS</string>
+    <string name="home_recent_events">Recent local DNS events</string>
+    <string name="home_no_events">No DNS events yet. Start protection to see activity.</string>
+    <string name="home_upstream_quad9">Quad9</string>
+    <string name="home_upstream_cloudflare">Cloudflare</string>
+    <string name="home_changes_apply_restart">Changes may apply after restart.</string>
+
+    <!-- Notificación foreground (B2, texto honesto actualizado en B9) -->
+    <string name="vpn_notification_channel_name">MegaShield VPN status</string>
+    <string name="vpn_notification_title">MegaShield active</string>
+    <string name="vpn_notification_text">Local DNS filtering active. No general traffic forwarding (v0.1).</string>
+</resources>

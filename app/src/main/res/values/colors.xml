@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MegaShield — Local-first Android privacy, DNS blocker, firewall and anti-tracking app
+-->
+<resources>
+    <color name="ms_primary">#1B6C3C</color>
+    <color name="ms_primary_dark">#7DD9A3</color>
+    <color name="ms_surface">#FFFBFE</color>
+    <color name="ms_surface_dark">#1C1B1F</color>
+</resources>

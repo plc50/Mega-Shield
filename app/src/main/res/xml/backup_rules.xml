@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MegaShield — full-backup content rules.
+  v0.1: allowBackup=false en el manifest, pero se definen reglas restrictivas
+  por defensa en profundidad (MASTG-BEST-0004 / MASVS-STORAGE).
+  Excluimos TODO en v0.1: no hay datos que merezcan backup en la nube.
+-->
+<full-backup-content>
+    <exclude domain="root" />
+    <exclude domain="database" />
+    <exclude domain="sharedpref" />
+    <exclude domain="external" />
+    <exclude domain="file" />
+</full-backup-content>

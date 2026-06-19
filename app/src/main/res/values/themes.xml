@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MegaShield — Local-first Android privacy, DNS blocker, firewall and anti-tracking app
+  Tema base XML (para el manifest/splash). El tema real vive en Compose (ui/theme/Theme.kt).
+-->
+<resources>
+    <style name="Theme.MegaShield" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/ms_primary</item>
+        <item name="android:windowBackground">@color/ms_surface</item>
+    </style>
+</resources>

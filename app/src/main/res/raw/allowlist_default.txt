@@ -1,0 +1,36 @@
+# =============================================================================
+# MegaShield default allowlist v0.1
+# =============================================================================
+# Safety net: these domains are ALWAYS allowed, even if they appear in a
+# blocklist. Protects critical system/login/app-store domains from accidental
+# blocking.
+#
+# License: Apache-2.0 (MegaShield project)
+# Source: Curated by MegaShield team.
+# Date: 2026-06-18
+# Count: 9 domains
+#
+# Match type: suffix (allowing "example.com" also allows "*.example.com").
+#             This is symmetric with the blocklist and ensures that all
+#             subdomains of a critical domain are protected.
+#
+# Format: same as blocklist_default.txt (bare domain or hosts format).
+#
+# Allowlist wins over blocklist via RuleEngine priority (not via hacks in
+# the repository): allow exact > allow suffix > block exact > block suffix.
+# =============================================================================
+#
+# --- Android system connectivity checks ---
+connectivitycheck.gstatic.com
+connectivitycheck.android.com
+clients3.google.com
+
+# --- App stores & updates ---
+play.google.com
+android.clients.google.com
+
+# --- Login providers (critical for authentication) ---
+accounts.google.com
+login.live.com
+login.microsoftonline.com
+appleid.apple.com

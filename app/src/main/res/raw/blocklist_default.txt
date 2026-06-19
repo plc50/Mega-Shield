@@ -1,0 +1,72 @@
+# =============================================================================
+# MegaShield default blocklist v0.1
+# =============================================================================
+# Conservative list of well-known ad, tracker, and analytics domains.
+#
+# License: Apache-2.0 (MegaShield project)
+# Source: Curated by MegaShield team from publicly known tracker domains.
+#         No external list imported. StevenBlack/hosts integration is pending
+#         license verification (see docs/THIRD_PARTY_NOTICES.md).
+# Date: 2026-06-18
+# Count: 34 domains (well below the ~1,000 conservative cap, ADR-0012)
+#
+# Match type: suffix (blocking "example.com" also blocks "*.example.com").
+#             The trie prevents false matches (eviltracker.com != tracker.com).
+#
+# Format:
+#   - One domain per line, bare format:    tracker.example.com
+#   - Or hosts format (IP stripped):      0.0.0.0 tracker.example.com
+#   - Lines starting with # are comments.
+#   - Empty lines are ignored.
+#   - No wildcards (*.x), no regex, no ABP syntax, no URLs.
+#
+# Excluded by design (do NOT block):
+#   - Google Play / play.google.com (app updates)
+#   - Android connectivity checks (connectivitycheck.gstatic.com)
+#   - Login providers (accounts.google.com, login.live.com)
+#   - CDNs that serve general content (cloudfront.net, akamaihd.net)
+#   - Banking, messaging E2E, authenticator apps
+#   - Crash reporting / APM (sentry.io, crashlytics.com) — useful for stability
+# =============================================================================
+
+# --- Google advertising & analytics ---
+doubleclick.net
+googleadservices.com
+googlesyndication.com
+google-analytics.com
+googletagmanager.com
+googletagservices.com
+adservice.google.com
+
+# --- Ad exchanges & DSPs ---
+amazon-adsystem.com
+adnxs.com
+criteo.com
+criteo.net
+adsrvr.org
+pubmatic.com
+rubiconproject.com
+openx.net
+moatads.com
+
+# --- Mobile ad networks ---
+applovin.com
+chartboost.com
+ironsrc.com
+vungle.com
+adcolony.com
+tapjoy.com
+inmobi.com
+startapp.com
+mopub.com
+unityads.unity3d.com
+
+# --- Web analytics & session replay ---
+scorecardresearch.com
+quantserve.com
+flurry.com
+chartbeat.com
+mixpanel.com
+amplitude.com
+fullstory.com
+hotjar.com

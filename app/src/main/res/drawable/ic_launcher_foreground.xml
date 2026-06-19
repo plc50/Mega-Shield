@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MegaShield — launcher icon (adaptive, foreground vector: escudo con llave).
+  v0.1 usa un vector simple; se sustituirá por icono pulido en v1.0.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#1B6C3C"
+        android:pathData="M54,18 L84,30 L84,54 C84,72 72,84 54,90 C36,84 24,72 24,54 L24,30 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,42 C50,42 47,45 47,49 L47,58 L61,58 L61,49 C61,45 58,42 54,42 Z M50,62 L58,62 L58,68 L54,72 L50,68 Z" />
+</vector>

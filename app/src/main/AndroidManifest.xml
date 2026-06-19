@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MegaShield — Local-first Android privacy, DNS blocker, firewall and anti-tracking app
+  Copyright (c) 2026 poloo
+  Licensed under the Apache-2.0 License. See LICENSE for details.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Permisos v0.1 (B9 hygiene audit). Ver docs/PERMISSIONS.md y ADR-0003/0004/0014.
+      Sólo los justificados por la funcionalidad implementada en cada task.
+      - INTERNET: sockets UDP hacia upstream DNS (DatagramSocket protect()-ed).
+      - FOREGROUND_SERVICE + FOREGROUND_SERVICE_SPECIAL_USE: VpnService foreground
+        (Android 9+ / Android 14+ tipo specialUse, ADR-0014).
+      Eliminado en B9: ACCESS_NETWORK_STATE (declarado en B2 pero no ejercitado en
+      código v0.1 — sin ConnectivityManager/NetworkCallback). Se re-añade en v0.2
+      junto al NetworkCallback de reconfiguración de red. Ver docs/PERMISSIONS.md.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!--
+      FOREGROUND_SERVICE_SPECIAL_USE (Android 14+, ADR-0014).
+      VpnService no encaja en camera/media/location/etc. specialUse es la
+      categoría oficial para usos que no encajan en las demás.
+      Pendiente verificación oficial (docs/OPEN_QUESTIONS.md).
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application
+        android:name=".MegaShieldApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MegaShield"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.MegaShield">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          MegaShieldVpnService (B2).
+          - BIND_VPN_SERVICE: permiso del sistema para ser la VPN local.
+          - exported=false: nadie externo puede enlazar (seguridad).
+          - foregroundServiceType=specialUse (ADR-0014, Android 14+).
+          - <property> explicativa para specialUse (requerido por Play Policy
+            si se publica; documentación honesta del caso de uso).
+        -->
+        <service
+            android:name=".core.vpn.MegaShieldVpnService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="local VPN privacy firewall for DNS filtering (VpnService, no MITM, no root)" />
+        </service>
+
+    </application>
+
+</manifest>
